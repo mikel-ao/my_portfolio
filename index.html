@@ -288,6 +288,7 @@
 
         .project-links {
             display: flex;
+            flex-wrap: wrap;
             gap: 12px;
             margin-top: auto;
             padding-top: 20px;
@@ -296,6 +297,7 @@
 
         .project-links a {
             flex: 1;
+            min-width: 150px;
             padding: 10px 16px;
             text-align: center;
             border-radius: 4px;
@@ -552,9 +554,10 @@
                         that don't just model reality, they ship to production.
                     </p>
                     <p>
-                        My expertise spans <strong>tabular ML, multivariate analysis (PCA, PLS, LDA), experimental design (DoE, RSM), 
-                        and hypothesis testing</strong>. I bridge the gap between complex technical data and clear business strategy—whether 
-                        in FoodTech, Pharma, or Industrial optimization.
+                        My expertise spans <strong>tabular ML and experimental design (DoE, RSM)</strong>, and now extends into
+                        <strong>Gen AI Engineering</strong>: RAG, LangChain/LangGraph, and MCP applied to real regulatory data,
+                        not just course exercises. I bridge the gap between complex technical data and clear business strategy,
+                        whether in FoodTech, Pharma, or Industrial optimization.
                     </p>
                     <p>
                         <strong>What I bring:</strong> Scientific precision meets scalable solutions. I don't just analyze data; 
@@ -577,6 +580,10 @@
                     <div class="value-prop">
                         <h4>🌍 Domain Deep Dives</h4>
                         <p>Food science, chemistry, pharma background. I understand the domain, not just the algorithms.</p>
+                    </div>
+                    <div class="value-prop">
+                        <h4>🤖 Beyond the Course</h4>
+                        <p>Gen AI Engineering isn't just a certificate on paper. My EFSA project shows it applied end-to-end, on real regulatory data, with the same defendability standard as the rest of my work.</p>
                     </div>
                 </div>
             </div>
@@ -602,9 +609,25 @@
                     <div class="project-section">
                         <h4>💡 Solution</h4>
                         <p>
-                            Deployed a <strong>Response Surface Methodology (RSM)</strong> model that maps solvent/temperature/time 
-                            relationships to yield optimization. Transformed experimental data into an <strong>interactive decision-making tool</strong> 
-                            that improves extraction yield by ~30% and minimizes solvent consumption.
+                            Deployed a <strong>Response Surface Methodology (RSM)</strong> model as an <strong>interactive explorer</strong>:
+                            for each solvent system (ethanol/water, propylene glycol/water, glycerol/water), the client adjusts
+                            solvent percentage, temperature, and extraction time, and the model returns the predicted yield in
+                            real time. There is no single "right" answer, a client who needs to minimize solvent use, or get
+                            results in the shortest possible time, can explore the surface and find their own trade-off point
+                            instead of being locked into the single mathematical yield optimum.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>📈 One Example: Optimizing for Yield Alone</h4>
+                        <p>
+                            If a client's priority is purely maximum yield, exploring the surface leads to a joint optimum
+                            (51% propylene glycol, 60°C, 12 min) that predicts <strong>+31%</strong> more yield than the best
+                            alternative solvent system (ethanol/water) at its own optimum, a model-to-model comparison. Against
+                            <strong>typical field practice</strong> for phenolic extraction (80:20 ethanol:water, 25°C, 120 min,
+                            interpolated within the validated design range), that same optimum predicts <strong>+125%</strong> more
+                            yield, showing the gain from jointly exploring solvent, temperature, and time together instead of
+                            following a fixed, single-variable convention.
                         </p>
                     </div>
 
@@ -613,7 +636,7 @@
                         <ul>
                             <li><strong>Analytical:</strong> HPLC-DAD-ESI/MSn quantification of Aloesin</li>
                             <li><strong>Design:</strong> Central Composite Rotatable Design (CCRD) with Reduced Cubic Models</li>
-                            <li><strong>Impact:</strong> ~30% improvement in extraction yield with reduced solvent consumption, reproducible predictions</li>
+                            <li><strong>Impact:</strong> +31% to +125% improvement in extraction yield depending on the baseline, model-predicted, reproducible, and validated within the experimental design range</li>
                         </ul>
                     </div>
 
@@ -638,21 +661,26 @@
                     </div>
                 </div>
 
-                <!-- PROJECT 2: Food Labeling Audit -->
+                <!-- PROJECT 2: Food Labeling Audit + NutriScore 2.0 (unified story) -->
                 <div class="project-card">
                     <div class="project-number">2</div>
-                    <h3>Food Labeling Audit</h3>
-                    <p class="project-subtitle">Uncovering hidden truths in food industry data</p>
-                    
+                    <h3>NutriScore 2.0 — From Audit to Fix</h3>
+                    <p class="project-subtitle">Two-phase project: an exploratory audit exposes the problem, then a deployed ML system fixes it</p>
+
                     <div class="project-problem">
-                        <strong>Problem:</strong> Food labeling is contradictory and often misleading. Current standards (NutriScore, BIO seals) 
-                        have blind spots that enable manipulation.
+                        <strong>Problem:</strong> Food labeling standards, NutriScore included, are contradictory and manipulable.
+                        They have blind spots that let "false healthy" products slip through, and no existing system quantifies
+                        the gap.
                     </div>
 
                     <div class="project-section">
-                        <h4>💡 Key Findings</h4>
+                        <h4>🔍 Phase 1 — Auditing the Problem (Exploratory Analysis)</h4>
+                        <p>
+                            Analyzed 10,000+ products from an OpenFoodFacts snapshot across 20 nutritional and labeling
+                            features to quantify where existing standards fail.
+                        </p>
                         <ul>
-                            <li><strong>The NutriScore Hack:</strong> Blind to industrial processing; ultra-processed get A/B ratings by adding isolated fiber/protein</li>
+                            <li><strong>The NutriScore Hack:</strong> Blind to industrial processing; ultra-processed foods get A/B ratings by adding isolated fiber/protein</li>
                             <li><strong>BIO Label Limitation:</strong> Guarantees sustainability but not nutritional quality—ecologic ≠ nutritious</li>
                             <li><strong>Private Labels Win:</strong> Against stereotypes, store brands offer cleaner labels, less sugar, more fiber than big corporations</li>
                             <li><strong>Plant-based Paradox:</strong> In meat-culture countries, vegan alternatives prioritize taste mimicry over protein density, adding chemical complexity</li>
@@ -660,11 +688,18 @@
                     </div>
 
                     <div class="project-section">
-                        <h4>📊 Dataset & Scope</h4>
+                        <h4>🛠 Phase 2 — Building the Fix (NutriScore 2.0)</h4>
+                        <p>
+                            Built a <strong>two-level system</strong>: first, <strong>K-means clustering</strong> groups foods
+                            on an enriched feature space; then, within each cluster, a <strong>literature-based additive risk score</strong>
+                            (exploratory, built from EFSA data + PubMed mining) ranks products. New foods are assigned to existing
+                            clusters, surfacing the "false healthy" items that Phase 1 identified as slipping through the original NutriScore.
+                        </p>
                         <ul>
-                            <li>10,000+ products from OpenFoodFacts snapshot</li>
-                            <li>20 nutritional & labeling features</li>
-                            <li>Cross-segment analysis: categories, brands, regions</li>
+                            <li><strong>Data Engineering:</strong> EFSA additive database + PubMed API for bioavailability/risk data</li>
+                            <li><strong>Modeling:</strong> K-means clustering validated with Hierarchical Clustering dendrogram convergence</li>
+                            <li><strong>Scale:</strong> Applied to the complete OpenFoodFacts database (~800k products)</li>
+                            <li><strong>Robustness:</strong> Detects "false healthy" products (NutriScore A/B but flagged in 2.0)</li>
                         </ul>
                     </div>
 
@@ -673,64 +708,9 @@
                         <div class="tech-stack">
                             <span class="tech-badge">Python</span>
                             <span class="tech-badge">Pandas</span>
-                            <span class="tech-badge">Matplotlib</span>
-                            <span class="tech-badge">Seaborn</span>
-                        </div>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="https://github.com/mikel-ao/food-labelling-audit" class="btn-github" target="_blank">
-                            💻 GitHub (Notebook + Viz)
-                        </a>
-                    </div>
-                </div>
-
-                <!-- PROJECT 3: NutriScore 2.0 -->
-                <div class="project-card">
-                    <div class="project-number">3</div>
-                    <h3>NutriScore 2.0</h3>
-                    <p class="project-subtitle">Transparent, manipulation-resistant food grouping</p>
-                    
-                    <div class="project-problem">
-                        <strong>Problem:</strong> Original NutriScore is incomplete & manipulable. It doesn't account for 
-                        additives, processing complexity, or "false healthy" products.
-                    </div>
-
-                    <div class="project-section">
-                        <h4>💡 Solution</h4>
-                        <p>
-                            Built a <strong>two-level system</strong>: first, <strong>K-means clustering</strong> groups foods 
-                            on an enriched feature space; then, within each cluster, a <strong>literature-based additive risk score</strong> 
-                            (exploratory, built from EFSA data + PubMed mining) ranks products. New foods are assigned to existing 
-                            clusters, surfacing "false healthy" items that pass the original NutriScore.
-                        </p>
-                    </div>
-
-                    <div class="project-section">
-                        <h4>🔬 Methodology</h4>
-                        <ul>
-                            <li><strong>Data Engineering:</strong> EFSA additive database + PubMed API for bioavailability/risk data</li>
-                            <li><strong>Feature Creation:</strong> Literature-based additive risk score (exploratory), processing complexity score, nutrient density</li>
-                            <li><strong>Modeling:</strong> K-means clustering validated with Hierarchical Clustering dendrogram convergence</li>
-                            <li><strong>Robustness:</strong> Detects "false healthy" products (NutriScore A/B but flagged in 2.0)</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-section">
-                        <h4>📊 Dataset</h4>
-                        <ul>
-                            <li>Complete OpenFoodFacts database (~800k products)</li>
-                            <li>Engineered features: additives, nutritional profiles, processing markers</li>
-                            <li>External validation: EFSA + PubMed data integration</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-section">
-                        <h4>🛠 Tech Stack</h4>
-                        <div class="tech-stack">
-                            <span class="tech-badge">Python</span>
                             <span class="tech-badge">Scikit-learn</span>
                             <span class="tech-badge">K-means</span>
+                            <span class="tech-badge">Matplotlib / Seaborn</span>
                             <span class="tech-badge">Streamlit</span>
                             <span class="tech-badge">APIs</span>
                         </div>
@@ -740,8 +720,72 @@
                         <a href="https://nutriscore2-0.streamlit.app/" class="btn-demo" target="_blank">
                             🚀 Launch App
                         </a>
+                        <a href="https://github.com/mikel-ao/food-labelling-audit" class="btn-github" target="_blank">
+                            💻 Audit Repo
+                        </a>
                         <a href="https://github.com/mikel-ao/nutriscore-2-0" class="btn-github" target="_blank">
-                            💻 GitHub
+                            💻 NutriScore Repo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: EFSA Regulatory RAG Assistant -->
+                <div class="project-card">
+                    <div class="project-number">3</div>
+                    <h3>EFSA Regulatory RAG Assistant</h3>
+                    <p class="project-subtitle">Retrieval-augmented Q&A over EU food additive reevaluation opinions</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Tracking the reevaluation status of EU food additives under Regulation (EU) 257/2010
+                        means manually searching hundreds of EFSA PDF opinions, with no unified retrieval layer over them.
+                    </div>
+
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>
+                            Built a <strong>RAG system orchestrated with LangGraph</strong>: a fixed 4-node pipeline (entity extraction
+                            → hybrid retrieval → currency verification → answer generation) over 161 EFSA reevaluation opinions,
+                            chunked and embedded into 67,827 narrative fragments indexed in ChromaDB. The graph is deliberately
+                            <strong>non-agentic</strong>: the sequence is fixed in advance rather than decided by the model at
+                            runtime, an explicit engineering trade-off for a system that has to stay auditable and predictable
+                            in a regulatory context.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🔬 Technical Core</h4>
+                        <ul>
+                            <li><strong>Entity resolution:</strong> fuzzy matching (rapidfuzz) across 247 substances with a resolvable opinion; when several chemical names are plausibly close to the query, the system surfaces every candidate instead of silently picking one</li>
+                            <li><strong>Risk communication guardrail:</strong> the generation node is constrained so the ADI is never phrased as a toxicity threshold</li>
+                            <li><strong>MCP server:</strong> two tools (<code>search_efsa_opinion</code>, <code>get_reevaluation_status</code>) exposed via Model Context Protocol, both returning an array of candidates rather than a single silently-chosen result</li>
+                            <li><strong>Ingestion:</strong> deterministic join chain over OpenFoodTox 3.0 for ADI/TDI, currency status, and substance-to-dossier resolution</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>📊 Dataset & Scope</h4>
+                        <ul>
+                            <li>161 unique reevaluation opinions identified within the 315-additive EU 257/2010 program, all processed into the retrieval index</li>
+                            <li>247 substances with a structurally resolvable link to a current opinion</li>
+                            <li>Working corpus verified internally against EFSA's domain and title patterns, not cross-checked against a closed official EFSA list</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">LangChain</span>
+                            <span class="tech-badge">LangGraph</span>
+                            <span class="tech-badge">ChromaDB</span>
+                            <span class="tech-badge">MCP</span>
+                            <span class="tech-badge">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://efsa-additives-rag.streamlit.app/" class="btn-demo" target="_blank">
+                            🚀 Launch Demo
                         </a>
                     </div>
                 </div>
@@ -802,6 +846,18 @@
                 </div>
 
                 <div class="skill-category">
+                    <h3>🤖 Gen AI Engineering</h3>
+                    <ul class="skill-list">
+                        <li>LLMs</li>
+                        <li>Retrieval-Augmented Generation (RAG)</li>
+                        <li>LangChain / LangGraph</li>
+                        <li>AI Agents</li>
+                        <li>Prompt Engineering</li>
+                        <li>Model Context Protocol (MCP)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
                     <h3>🔬 Domain Expertise</h3>
                     <ul class="skill-list">
                         <li>Food Science & Technology</li>
@@ -853,8 +909,8 @@
                 <ul>
                     <li><strong>Multivariate Analysis:</strong> Identified correlations between extraction methods, chemical composition, and biological activities using PCA, PLS, DoE, and RSM</li>
                     <li><strong>Experimental Design:</strong> Central Composite Rotatable Design (CCRD) optimizations; statistical validation of nutraceutical formulations</li>
-                    <li><strong>Publications:</strong> Author of 30+ ISI-indexed scientific papers; 50+ conference communications</li>
-                    <li><strong>Impact:</strong> PhD awarded <em>Cum Laude</em> with International Distinction; co-inventor of 1 patent (PT117256-A)</li>
+                    <li><strong>Publications:</strong> Author of 30+ ISI-indexed scientific papers; 35+ conference communications</li>
+                    <li><strong>Impact:</strong> PhD awarded <em>Cum Laude</em> with International Distinction; co-inventor of 1 granted patent (PT117256B)</li>
                 </ul>
             </div>
 
@@ -907,6 +963,7 @@
             <div class="education-item">
                 <h3>Professional Certifications</h3>
                 <p>
+                    <strong>IBM Generative AI Engineering Professional Certificate</strong> (2026) | 
                     <strong>IBM Data Science Professional Certificate</strong> (2025) | 
                     <strong>Google Advanced Data Analytics Specialization</strong> (2025) | 
                     <strong>The Bridge Data Science & AI Bootcamp</strong> (2026)
@@ -916,7 +973,7 @@
             <div class="education-item">
                 <h3>Key Achievements</h3>
                 <p>
-                    30+ ISI-indexed publications | 50+ international conference presentations | 1 Patent (PT117256-A) | 
+                    30+ ISI-indexed publications | 35+ international conference presentations | 1 Granted Patent (PT117256B) | 
                     Young Editorial Board Member in <i>Foods</i> and <i>Antioxidants</i> journals. 
                 </p>
             </div>
@@ -933,7 +990,7 @@
                 📱 (+34) 622 16 11 92
             </p>
             <p style="margin-top: 15px; opacity: 0.8;">
-                Built with clean HTML/CSS. Last updated: June 2026.
+                Built with clean HTML/CSS. Last updated: August 2026.
             </p>
         </div>
     </footer>
