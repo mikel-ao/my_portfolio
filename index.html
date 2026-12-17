@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mikel Añibarro - Data Scientist specialized in chemometrics, machine learning, and food science & technology.">
+    <meta name="keywords" content="Data Science, Machine Learning, MLOps, Demand Forecasting, Reinforcement Learning, Chemometrics, Food Science, Python, DoE, Clustering, Airflow, MLflow">
+    <title>Mikel Añibarro - Data Scientist | Chemometrics & Machine Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --accent: #2563eb;
+            --accent-light: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-light);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        header .tagline {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+
+        .header-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .header-links a:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+        }
+
+        /* ==================== CONTAINER ==================== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ==================== SECTION LAYOUT ==================== */
+        section {
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        /* ==================== ABOUT ==================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            margin-top: 30px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .about-text strong {
+            color: var(--primary);
+        }
+
+        .value-props {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .value-prop {
+            padding: 20px;
+            background: var(--bg-light);
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+        }
+
+        .value-prop h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .value-prop p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* ==================== PROJECTS ==================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .project-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .project-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .project-problem {
+            background: #fef3c7;
+            padding: 12px;
+            border-left: 4px solid #f59e0b;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        .project-section {
+            margin-bottom: 20px;
+        }
+
+        .project-section h4 {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .project-section p,
+        .project-section ul {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .project-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-section ul li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 6px;
+        }
+
+        .project-section ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-badge {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-links a {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px 16px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .project-links a.btn-full {
+            flex-basis: 100%;
+        }
+
+        .btn-demo {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-demo:hover {
+            background: var(--accent-light);
+        }
+
+        .btn-github {
+            background: var(--text-dark);
+            color: var(--white);
+            border: none;
+        }
+
+        .btn-github:hover {
+            background: var(--primary);
+        }
+
+        .project-media {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .project-media img {
+            max-width: 220px;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .project-media figcaption,
+        .project-chart figcaption {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .project-chart {
+            margin: 0 0 20px;
+            padding: 14px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .project-chart svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .project-note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-top: 1px dashed var(--border);
+            padding-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* ==================== SKILLS ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-category {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ==================== EXPERIENCE ==================== */
+        .experience-item {
+            padding: 25px;
+            border-left: 4px solid var(--accent);
+            background: var(--bg-light);
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .experience-header h3 {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .experience-date {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .experience-role {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-item ul li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .experience-item ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* ==================== EDUCATION ==================== */
+        .education-item {
+            padding: 20px;
+            border-left: 4px solid var(--success);
+            background: var(--bg-light);
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .education-item h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .education-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .education-award {
+            display: inline-block;
+            background: var(--success);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header .subtitle {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+
+            .project-links a {
+                width: 100%;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="container">
+            <h1>Mikel Añibarro Ortega</h1>
+            <p class="subtitle">Data Scientist | Chemometrics &amp; Machine Learning | Food Science &amp; Technology</p>
+            <p class="tagline">
+                Bridging the gap between scientific complexity and actionable business insights.
+                Focused on machine learning, statistical modeling, and taking models to production.
+            </p>
+            <div class="header-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="https://linkedin.com/in/mikelanibarroortega" target="_blank">LinkedIn</a>
+                <a href="https://github.com/mikel-ao" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I'm a <strong>PhD Chemist</strong> turned <strong>Data Scientist</strong>, combining 6+ years of rigorous research
+                        and experimental design with hands-on expertise in data analysis and machine learning. Currently completing a 960-hour
+                        <strong>Data Engineering &amp; AI</strong> program, with <strong>MLOps</strong> as my focus: models that
+                        don't stay in a notebook, but get deployed, monitored, and retrained when the data changes.
+                    </p>
+                    <p>
+                        My core is <strong>tabular ML and experimental design (DoE, RSM)</strong>. On top of it I have built
+                        a <strong>demand-forecasting and replenishment system</strong> with the full MLOps cycle (Airflow, MLflow, drift monitoring), a
+                        <strong>deep reinforcement learning</strong> agent evaluated with a strict selection protocol, and a
+                        <strong>RAG system</strong> over real EU regulatory data. I bridge the gap between complex technical data and clear business strategy,
+                        whether in FoodTech, Pharma, or Industrial optimization.
+                    </p>
+                    <p>
+                        <strong>What I bring:</strong> Scientific precision meets scalable solutions. I don't just analyze data;
+                        I prescribe next moves.
+                    </p>
+                </div>
+                <div class="value-props">
+                    <div class="value-prop">
+                        <h4>🎯 Scientific Rigor</h4>
+                        <p>Trained in hypothesis testing, experimental design, and statistical validation. Every insight is reproducible and defensible.</p>
+                    </div>
+                    <div class="value-prop">
+                        <h4>🔄 Reproducible by Design</h4>
+                        <p>Every pipeline documented, versioned, and built to be re-run. Research-grade rigor applied to production code.</p>
+                    </div>
+                    <div class="value-prop">
+                        <h4>📊 Tabular Data Expert</h4>
+                        <p>Specialized in ML on structured data. I know when to use simple statistics vs. complex models—and why.</p>
+                    </div>
+                    <div class="value-prop">
+                        <h4>🌍 Domain Deep Dives</h4>
+                        <p>Food science, chemistry, pharma background. I understand the domain, not just the algorithms.</p>
+                    </div>
+                    <div class="value-prop">
+                        <h4>⚙️ From Notebook to Production</h4>
+                        <p>I build the operations around a model, not just the model: scheduled ingestion, drift and quality checks, retraining rules, champion/challenger promotion, and cost tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- PROJECT 1: Retail replenishment with MLOps -->
+                <div class="project-card">
+                    <div class="project-number">1</div>
+                    <h3>Retail Replenishment with MLOps</h3>
+                    <p class="project-subtitle">Weekly demand forecasting and stock orders for 599 store × product series, with the full MLOps cycle (course project, Data Engineering &amp; AI program, Laner 2026)</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Every Monday each store decides how much to order, and the order arrives two weeks later.
+                        Ordering too little loses sales (€1/unit); ordering too much costs €0.20/unit/week in holding. And the model behind
+                        the orders must not degrade silently.
+                    </div>
+
+                    <figure class="project-media">
+                        <img src="https://raw.githubusercontent.com/mikel-ao/retail-replenishment-mlops/main/docs/img/grafana_dashboard.png"
+                             alt="Grafana dashboard monitoring error, drift and costs per batch" loading="lazy" style="max-width:100%;">
+                        <figcaption>Grafana monitoring dashboard after the full simulated run</figcaption>
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>💡 Model</h4>
+                        <p>
+                            <strong>Hybrid Prophet + XGBoost</strong>, following Elorza, Segura &amp; Castellano (2026): Prophet extracts trend
+                            and yearly seasonality, which feed an XGBoost (Tweedie) demand model. A <strong>quantile XGBoost</strong> predicts
+                            the 0.83 percentile of 3-week demand, the <strong>critical ratio</strong> 1/(1+0.2) that balances lost sales against
+                            holding cost. Order = target level − on-hand − in-transit stock.
+                        </p>
+                        <ul>
+                            <li><strong>Censored demand:</strong> stockout weeks are excluded instead of being treated as zero demand</li>
+                            <li><strong>No leakage:</strong> every feature uses data at least 3 weeks old, enforced by a test</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🔄 Simulated Production</h4>
+                        <p>
+                            Data after Dec 2022 is replayed through <strong>Airflow</strong> as 17 batches of 4 weeks. Each batch logs the
+                            production model (<code>@champion</code>) against a never-retrained copy (<code>@frozen</code>), checks WAPE and
+                            data drift (<strong>Evidently</strong>), retrains if error rises 10% or 30% of features drift, and promotes a
+                            challenger only if it beats the champion by ≥1% on held-out weeks. The API reloads the new model without restarting.
+                        </p>
+                    </div>
+
+                    <figure class="project-chart">
+                        <svg viewBox="0 0 320 200" role="img" aria-label="Cumulative savings of the system over 17 batches: ends 2,550 euros ahead of the frozen model; ahead of the VN2 benchmark by 1,209 euros in December 2023 but 1,583 euros behind by April 2024">
+  <text x="0" y="12" font-size="11" font-weight="600" fill="#1e3a5f">Cumulative cost saved by the system (€)</text>
+  <line x1="40" y1="160.0" x2="305" y2="160.0" stroke="#e5e7eb" stroke-width="0.6"/><text x="36" y="163.0" font-size="8.5" fill="#6b7280" text-anchor="end">-2,000</text><line x1="40" y1="134.0" x2="305" y2="134.0" stroke="#e5e7eb" stroke-width="0.6"/><text x="36" y="137.0" font-size="8.5" fill="#6b7280" text-anchor="end">-1,000</text><line x1="40" y1="108.0" x2="305" y2="108.0" stroke="#9ca3af" stroke-width="1"/><text x="36" y="111.0" font-size="8.5" fill="#6b7280" text-anchor="end">0</text><line x1="40" y1="82.0" x2="305" y2="82.0" stroke="#e5e7eb" stroke-width="0.6"/><text x="36" y="85.0" font-size="8.5" fill="#6b7280" text-anchor="end">+1,000</text><line x1="40" y1="56.0" x2="305" y2="56.0" stroke="#e5e7eb" stroke-width="0.6"/><text x="36" y="59.0" font-size="8.5" fill="#6b7280" text-anchor="end">+2,000</text><line x1="40" y1="30.0" x2="305" y2="30.0" stroke="#e5e7eb" stroke-width="0.6"/><text x="36" y="33.0" font-size="8.5" fill="#6b7280" text-anchor="end">+3,000</text>
+  <path d="M40.0,108.0 L56.6,104.5 L73.1,96.6 L89.7,91.7 L106.2,92.4 L122.8,86.9 L139.4,83.1 L155.9,81.9 L172.5,77.2 L189.1,67.9 L205.6,58.9 L222.2,52.3 L238.8,45.2 L255.3,54.8 L271.9,51.1 L288.4,48.8 L305.0,41.7" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M40.0,112.6 L56.6,122.3 L73.1,120.9 L89.7,123.8 L106.2,128.2 L122.8,131.2 L139.4,127.5 L155.9,128.5 L172.5,125.9 L189.1,121.4 L205.6,107.0 L222.2,98.5 L238.8,76.6 L255.3,100.7 L271.9,124.1 L288.4,135.6 L305.0,149.2" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="305.0" cy="41.7" r="2.5" fill="#2563eb"/>
+  <circle cx="305.0" cy="149.2" r="2.5" fill="#f59e0b"/>
+  <text x="303.0" y="35.7" font-size="9" font-weight="600" fill="#2563eb" text-anchor="end">+2,550 vs frozen model</text>
+  <text x="303.0" y="161.2" font-size="9" font-weight="600" fill="#b45309" text-anchor="end">−1,583 vs VN2 benchmark</text>
+  <line x1="238.8" y1="30" x2="238.8" y2="160" stroke="#9ca3af" stroke-dasharray="3 2" stroke-width="0.8"/>
+  <text x="40" y="174" font-size="8.5" fill="#6b7280">Jan 2023</text>
+  <text x="305" y="174" font-size="8.5" fill="#6b7280" text-anchor="end">Apr 2024</text>
+  <text x="172.5" y="174" font-size="8.5" fill="#6b7280" text-anchor="middle">17 batches of 4 weeks</text>
+  <text x="0" y="194" font-size="8.5" fill="#6b7280">Above 0: system cheaper · dashed line: Dec 2023, post-peak overstock</text>
+</svg>
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>📈 Results</h4>
+                        <ul>
+                            <li><strong>WAPE 0.560</strong> vs 0.580 for the frozen model; better in 15 of 17 batches; 9 model promotions</li>
+                            <li><strong>€2,550 saved</strong> in replenishment costs vs the frozen model</li>
+                            <li><strong>Reported honestly:</strong> the official VN2 benchmark ends 2.7% cheaper. The system was €1,209 ahead by Dec 2023, then overstocked after peak season; the alarms watch error and drift, not cost. Proposed fix: a cost alarm</li>
+                            <li>Cost simulator validated by reproducing the benchmark's official €4,334.0</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Prophet</span>
+                            <span class="tech-badge">XGBoost</span>
+                            <span class="tech-badge">Airflow</span>
+                            <span class="tech-badge">MLflow</span>
+                            <span class="tech-badge">Evidently</span>
+                            <span class="tech-badge">FastAPI</span>
+                            <span class="tech-badge">Streamlit</span>
+                            <span class="tech-badge">Docker</span>
+                            <span class="tech-badge">Grafana</span>
+                            <span class="tech-badge">GitHub Actions</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/mikel-ao/retail-replenishment-mlops/blob/main/docs/memoria/memoria.pdf" class="btn-demo" target="_blank">
+                            📄 Report (PDF, ES)
+                        </a>
+                        <a href="https://github.com/mikel-ao/retail-replenishment-mlops" class="btn-github" target="_blank">
+                            💻 GitHub Repo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2: Food Labeling Audit + NutriScore 2.0 (unified story) -->
+                <div class="project-card">
+                    <div class="project-number">2</div>
+                    <h3>NutriScore 2.0 — From Audit to Fix</h3>
+                    <p class="project-subtitle">Two-phase project: an exploratory audit exposes the problem, then a deployed ML system fixes it (course project, Data Science &amp; AI bootcamp, The Bridge 2026)</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Food labeling standards, NutriScore included, are contradictory and manipulable.
+                        They have blind spots that let "false healthy" products slip through, and no existing system quantifies
+                        the gap.
+                    </div>
+
+                    <figure class="project-media">
+                        <img src="data:image/png;base64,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" alt="NutriScore 2.0 label concept: A to D grades with additive-risk markers" style="max-width:200px;border:none;">
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>🔍 Phase 1 — Auditing the Problem (Exploratory Analysis)</h4>
+                        <p>
+                            Analyzed 10,000+ products from an OpenFoodFacts snapshot across 20 nutritional and labeling
+                            features to quantify where existing standards fail.
+                        </p>
+                        <ul>
+                            <li><strong>The NutriScore Hack:</strong> Blind to industrial processing; ultra-processed foods get A/B ratings by adding isolated fiber/protein</li>
+                            <li><strong>BIO Label Limitation:</strong> Guarantees sustainability but not nutritional quality—ecologic ≠ nutritious</li>
+                            <li><strong>Private Labels Win:</strong> Against stereotypes, store brands offer cleaner labels, less sugar, more fiber than big corporations</li>
+                            <li><strong>Plant-based Paradox:</strong> In meat-culture countries, vegan alternatives prioritize taste mimicry over protein density, adding chemical complexity</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Phase 2 — Building the Fix (NutriScore 2.0)</h4>
+                        <p>
+                            Built a <strong>two-level system</strong>: first, <strong>K-means clustering</strong> groups foods
+                            on an enriched feature space; then, within each cluster, a <strong>literature-based additive risk score</strong>
+                            (exploratory, built from EFSA data + PubMed mining) ranks products. New foods are assigned to existing
+                            clusters, surfacing the "false healthy" items that Phase 1 identified as slipping through the original NutriScore.
+                        </p>
+                        <ul>
+                            <li><strong>Data Engineering:</strong> EFSA additive database + PubMed API for bioavailability/risk data</li>
+                            <li><strong>Modeling:</strong> K-means clustering validated with Hierarchical Clustering dendrogram convergence</li>
+                            <li><strong>Scale:</strong> Applied to the complete OpenFoodFacts database (~800k products)</li>
+                            <li><strong>Robustness:</strong> Detects "false healthy" products (NutriScore A/B but flagged in 2.0)</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Pandas</span>
+                            <span class="tech-badge">Scikit-learn</span>
+                            <span class="tech-badge">K-means</span>
+                            <span class="tech-badge">Matplotlib / Seaborn</span>
+                            <span class="tech-badge">Streamlit</span>
+                            <span class="tech-badge">APIs</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/mikel-ao/food-labelling-audit" class="btn-github" target="_blank">
+                            💻 Audit Repo
+                        </a>
+                        <a href="https://github.com/mikel-ao/nutriscore-2-0" class="btn-github" target="_blank">
+                            💻 NutriScore Repo
+                        </a>
+                        <a href="https://nutriscore2-0.streamlit.app/" class="btn-demo btn-full" target="_blank">
+                            🚀 Launch App
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: Aloesin Extraction Optimizer -->
+                <div class="project-card">
+                    <div class="project-number">3</div>
+                    <h3>Bioactive Extraction Optimizer</h3>
+                    <p class="project-subtitle">Predictive modeling for phytochemical recovery</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Standardizing Aloesin extraction from <i>Aloe vera</i> by-products required manual,
+                        inefficient experimental iterations.
+                    </div>
+
+                    <figure class="project-media">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAHRAjADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAMEAQUGBwgCCf/EAFkQAAEDAwEEBQcHBggMBAYDAAEAAgMEBRESBhMhMQdBUWFxCBQiMpGhwRVCUoGisdEjM2Jyc8IkQ1N0gpKjshYlNDU3VGNkg5PS4RdVlfAmJzZFVpREw+L/xAAbAQEBAAMBAQEAAAAAAAAAAAAAAQIFBgQDB//EADkRAQABAgQEBAIIBQUBAQAAAAABAhEDBBITBSExwQZBcYEzUSIjMkNhobHRQnKR4fAUFiRSghU0/9oADAMBAAIRAxEAPwD1SiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgKHzyn/lo/apjyXGNfFaDjfFsTIaNFMTqv1/C37vrh4epyHzyn/lo/annlP8Ay0ftXHtZTWVof925j/pH5vpsQ5D55T/y0ftUrHte0OaQWnkQuM6yt/b+NFF+qtxwXjeLnsarDrpiLRfl6w+eJh6YusIiLpXyEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREA8lxIu4rlp5LhpfxXGeLo+F/67PXlYvdLrTUotaa1xtnr0Jda5JbDmgh/VXFta5Rajm3wfqrqPCkf8mv+XvDz5qm1MLSIi714RERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAPJcHLuK5weS4Fq4rjvFkfC/9dmwyMX1eyXUmpQ6k1Lj7PfpTaltrjen2LZWKtiEJfqijG+JDG65A3LiOOACT9S0mpclhirprFTfJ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vaXzxKrueoiLjXyEREBERAREQEREBERAREQEREBERAREQEREENXRwV1O6nqYxJE4glp7iCPeAs1NLBWQPgqIY5opBh7HtBDh3hSog1V02bo7r5495limq6XzN8rHcRFknAB4DmVWm2fmp57pXUcrHVE9CykpI3DS2EMDsDPYXOzy6lvkQcRtVC11ys9qp8Op7BT5qHt4tNQWaGsz1kAucezUO1cuXyyJkWrQxrNRLjpGMk8z4r6QEREBERAREQEREBERAREQEREHBrzQzUNLT120VU6qpKioLK+nlcDDAHE7t8eACwtOkZByc9q3uzVpip4W3F4rzUTxBoFbMZJIo85DO7tPXnmThbippYKyEw1ETJoyQSx7cgkEEcPEAqRAREQEREBERAREQEREBERAREQEREBERAREQfMnqO8CvzWe703frH71+lMnqO8CvzTefTd+sfvXU+GvvPbuXs+tSalHlMrqE1pA7iF7u6Bf9EOzH8z/AH3LwcDxC94dAf8Aof2X/mf77lz/AIi+BT69pNV3P0RFxyiIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiDDxljgOwr8939FW35e7GxO0fM//AG+Xt8F+hKLY8P4jVk9WmL3t+TGqm789f/CrpA//AAnaT/0+X8E/8KukD/8ACdpP/T5fwX6FItl/uPF/6R+bHQ/PYdFW3+R/8E7Sf+ny/gvXfR5R36w9Cmz9GyirqS6QxRRyQmAb6Jpm9P0H8M6Sea7OVW5UBuNOIm1dVSOa4PbLTP0uBHiCCO4gheHP8VrzdEUVUxFpuyppsp7M14r7e9xqqqolimfFL51E2OSN45sc1oA4ZHEcwea2yo2ezwWWmfDC+aV0sjppZpnanyvdzcTwHUBwAAACvLVMhERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQf/Z" alt="3D response surface of predicted Aloesin yield versus solvent percentage and extraction time" style="max-width:100%;border:none;">
+                        <figcaption>Response surface from the app, ethanol/water system: predicted yield vs solvent % and extraction time (adjusted R² = 0.880)</figcaption>
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>
+                            Deployed a <strong>Response Surface Methodology (RSM)</strong> model as an <strong>interactive explorer</strong>:
+                            for each solvent system (ethanol/water, propylene glycol/water, glycerol/water), the client adjusts
+                            solvent percentage, temperature, and extraction time, and the model returns the predicted yield in
+                            real time. There is no single "right" answer, a client who needs to minimize solvent use, or get
+                            results in the shortest possible time, can explore the surface and find their own trade-off point
+                            instead of being locked into the single mathematical yield optimum.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>📈 One Example: Optimizing for Yield Alone</h4>
+                        <p>
+                            If a client's priority is purely maximum yield, exploring the surface leads to a joint optimum
+                            (51% propylene glycol, 60°C, 12 min) that predicts <strong>+31%</strong> more yield than the best
+                            alternative solvent system (ethanol/water) at its own optimum, a model-to-model comparison. Against
+                            <strong>typical field practice</strong> for phenolic extraction (80:20 ethanol:water, 25°C, 120 min,
+                            interpolated within the validated design range), that same optimum predicts <strong>+125%</strong> more
+                            yield, showing the gain from jointly exploring solvent, temperature, and time together instead of
+                            following a fixed, single-variable convention.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🔬 Technical Core</h4>
+                        <ul>
+                            <li><strong>Analytical:</strong> HPLC-DAD-ESI/MSn quantification of Aloesin</li>
+                            <li><strong>Design:</strong> Central Composite Rotatable Design (CCRD) with Reduced Cubic Models</li>
+                            <li><strong>Impact:</strong> +31% to +125% improvement in extraction yield depending on the baseline, model-predicted, reproducible, and validated within the experimental design range</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Streamlit</span>
+                            <span class="tech-badge">Statsmodels</span>
+                            <span class="tech-badge">Plotly</span>
+                            <span class="tech-badge">Scikit-learn</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://aloe-extraction-optimization.streamlit.app/" class="btn-demo" target="_blank">
+                            🚀 Launch App
+                        </a>
+                        <a href="https://github.com/mikel-ao/aloe-extraction-optimization" class="btn-github" target="_blank">
+                            💻 GitHub Repo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4: EFSA Regulatory RAG Assistant -->
+                <div class="project-card">
+                    <div class="project-number">4</div>
+                    <h3>EFSA Regulatory RAG Assistant</h3>
+                    <p class="project-subtitle">Retrieval-augmented Q&A over EU food additive reevaluation opinions</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Tracking the reevaluation status of EU food additives under Regulation (EU) 257/2010
+                        means manually searching hundreds of EFSA PDF opinions, with no unified retrieval layer over them.
+                    </div>
+
+                    <div class="project-section">
+                        <h4>💡 Solution</h4>
+                        <p>
+                            Built a <strong>RAG system orchestrated with LangGraph</strong>: a fixed 4-node pipeline (entity extraction
+                            → hybrid retrieval → currency verification → answer generation) over 161 EFSA reevaluation opinions,
+                            chunked and embedded into 67,827 narrative fragments indexed in ChromaDB. The graph is deliberately
+                            <strong>non-agentic</strong>: the sequence is fixed in advance rather than decided by the model at
+                            runtime, an explicit engineering trade-off for a system that has to stay auditable and predictable
+                            in a regulatory context.
+                        </p>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🔬 Technical Core</h4>
+                        <ul>
+                            <li><strong>Entity resolution:</strong> fuzzy matching (rapidfuzz) across 247 substances with a resolvable opinion; when several chemical names are plausibly close to the query, the system surfaces every candidate instead of silently picking one</li>
+                            <li><strong>Risk communication guardrail:</strong> the generation node is constrained so the ADI is never phrased as a toxicity threshold</li>
+                            <li><strong>MCP server:</strong> two tools (<code>search_efsa_opinion</code>, <code>get_reevaluation_status</code>) exposed via Model Context Protocol, both returning an array of candidates rather than a single silently-chosen result</li>
+                            <li><strong>Ingestion:</strong> deterministic join chain over OpenFoodTox 3.0 for ADI/TDI, currency status, and substance-to-dossier resolution</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>📊 Dataset & Scope</h4>
+                        <ul>
+                            <li>161 unique reevaluation opinions identified within the 315-additive EU 257/2010 program, all processed into the retrieval index</li>
+                            <li>247 substances with a structurally resolvable link to a current opinion</li>
+                            <li>Working corpus verified internally against EFSA's domain and title patterns, not cross-checked against a closed official EFSA list</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">LangChain</span>
+                            <span class="tech-badge">LangGraph</span>
+                            <span class="tech-badge">ChromaDB</span>
+                            <span class="tech-badge">MCP</span>
+                            <span class="tech-badge">Streamlit</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://efsa-additives-rag.streamlit.app/" class="btn-demo" target="_blank">
+                            🚀 Launch App
+                        </a>
+                        <a href="https://github.com/mikel-ao/efsa-additives-rag" class="btn-github" target="_blank">
+                            💻 GitHub Repo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5: Deep Q-Learning -->
+                <div class="project-card">
+                    <div class="project-number">5</div>
+                    <h3>Deep Q-Learning Agent: Atari Demon Attack</h3>
+                    <p class="project-subtitle">Deep reinforcement learning, from console RAM to raw pixels, with an honest evaluation protocol (course project, Data Engineering &amp; AI program, Laner 2026)</p>
+
+                    <div class="project-problem">
+                        <strong>Problem:</strong> In reinforcement learning, performance peaks are narrow and evaluations are noisy.
+                        Picking the best of many checkpoints on the same games inflates the reported score.
+                    </div>
+
+                    <figure class="project-media">
+                        <img src="https://raw.githubusercontent.com/mikel-ao/deepQlearning_videogame/main/videos/demo.gif"
+                             alt="Gameplay of the trained DQN agent playing Demon Attack" loading="lazy">
+                        <figcaption>The final agent playing (pixels + CNN)</figcaption>
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>💡 Approach</h4>
+                        <p>
+                            DQN in <strong>PyTorch</strong>, built on a public tutorial's structure and extended with my own
+                            experiments. Phase 1 used the console's 128-byte RAM as state with an MLP: five series of variants
+                            (Double DQN, dueling, n-step, Munchausen, behavior cloning from my own recorded games) never broke a
+                            ceiling of ≈1,250 points. Phase 2 switched to <strong>raw pixels and a CNN</strong> on GPU with
+                            vectorized environments, where a <strong>decaying learning rate</strong> was the decisive change.
+                        </p>
+                    </div>
+
+                    <figure class="project-chart">
+                        <svg viewBox="0 0 320 190" role="img" aria-label="Best mean score by stage: RAM 1,239; pixels DQN about 11,000; decaying learning rate 10M steps 41,722; 25M steps 72,736; author's average 1,961">
+  <text x="0" y="12" font-size="11" font-weight="600" fill="#1e3a5f">Best mean score by stage (points)</text>
+  <g font-size="10" fill="#1f2937">
+    <text x="0" y="42">RAM + MLP</text>
+    <text x="0" y="80">Pixels + CNN</text>
+    <text x="0" y="118">+ decaying LR, 10M</text>
+    <text x="0" y="156">+ decaying LR, 25M</text>
+  </g>
+  <!-- scale: 0..80000 -> 0..180 px, origin x=105 -->
+  <rect x="105" y="32" width="2.8" height="14" fill="#93c5fd"/>
+  <rect x="105" y="70" width="24.8" height="14" fill="#60a5fa"/>
+  <rect x="105" y="108" width="93.9" height="14" fill="#3b82f6"/>
+  <rect x="105" y="146" width="163.7" height="14" fill="#1e3a5f"/>
+  <g font-size="10" fill="#1f2937" font-weight="600">
+    <text x="112" y="43">1,239</text>
+    <text x="134" y="81">≈11,000</text>
+    <text x="203" y="119">41,722</text>
+    <text x="272" y="157" fill="#1e3a5f">72,736</text>
+  </g>
+  <line x1="109.4" y1="26" x2="109.4" y2="166" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="0" y="182" font-size="9" fill="#92400e">┆ dashed line: my own average as a player, 1,961 (12 games)</text>
+</svg>
+                    </figure>
+
+                    <div class="project-section">
+                        <h4>📈 Results</h4>
+                        <ul>
+                            <li><strong>72,736 ± 3,358</strong> mean points (± SE) on <strong>100 fresh games</strong> never used for model selection</li>
+                            <li><strong>Selection ≠ confirmation:</strong> top-5 snapshots chosen on 30 games, re-tested on 100 new ones; the winner held (71.9k → 72.7k) while another dropped (63.5k → 53.9k)</li>
+                            <li><strong>Key finding:</strong> representation outweighed algorithm; RAM tweaks moved the score ~25%, switching to pixels multiplied it ≈6×</li>
+                            <li><strong>Stated limits:</strong> 2–4 seeds per configuration, 25M steps (vs 50M in the original DQN paper)</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-section">
+                        <h4>🛠 Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">PyTorch</span>
+                            <span class="tech-badge">Gymnasium / ALE</span>
+                            <span class="tech-badge">CUDA</span>
+                            <span class="tech-badge">NumPy</span>
+                            <span class="tech-badge">LaTeX</span>
+                        </div>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/mikel-ao/deepQlearning_videogame/blob/main/informe/informe_dqn_demon_attack.pdf" class="btn-demo" target="_blank">
+                            📄 Report (PDF, ES)
+                        </a>
+                        <a href="https://github.com/mikel-ao/deepQlearning_videogame" class="btn-github" target="_blank">
+                            💻 GitHub Repo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>📊 Data Science & ML</h3>
+                    <ul class="skill-list">
+                        <li>Machine Learning (Supervised & Unsupervised)</li>
+                        <li>Tabular Data Analysis</li>
+                        <li>K-means, Hierarchical Clustering</li>
+                        <li>Classification & Regression</li>
+                        <li>Feature Engineering & Selection</li>
+                        <li>Model Validation & Evaluation</li>
+                        <li>Deep Learning (CNNs, transfer learning)</li>
+                        <li>Reinforcement Learning (DQN)</li>
+                        <li>Time Series Forecasting (Prophet, XGBoost)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📈 Statistical Analysis</h3>
+                    <ul class="skill-list">
+                        <li>Multivariate Analysis (PCA, PLS, LDA)</li>
+                        <li>Design of Experiments (DoE)</li>
+                        <li>Response Surface Methodology (RSM)</li>
+                        <li>Hypothesis Testing &amp; Statistical Inference</li>
+                        <li>ANOVA &amp; Post-hoc Tests</li>
+                        <li>Central Composite Designs</li>
+                        <li>Monte Carlo Simulation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💻 Programming & Tools</h3>
+                    <ul class="skill-list">
+                        <li>Python (Pandas, NumPy, Scikit-learn)</li>
+                        <li>SQL & Database Queries</li>
+                        <li>Power BI</li>
+                        <li>Streamlit & Plotly (Visualization)</li>
+                        <li>Git &amp; Jupyter Notebooks</li>
+                        <li>APIs & Web Scraping</li>
+                        <li>Coding Agents</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🌐 Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li>Cross-cultural Team Leadership</li>
+                        <li>Mentoring & Knowledge Transfer</li>
+                        <li>Technical Communication (Tech & Non-tech)</li>
+                        <li>Stakeholder Management</li>
+                        <li>Project Coordination</li>
+                        <li>Problem-solving & Adaptability</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>⚙️ MLOps</h3>
+                    <ul class="skill-list">
+                        <li>Airflow (orchestration)</li>
+                        <li>MLflow (tracking &amp; model registry)</li>
+                        <li>Evidently (data drift &amp; quality)</li>
+                        <li>FastAPI (model serving)</li>
+                        <li>Docker &amp; Docker Compose</li>
+                        <li>CI/CD with GitHub Actions</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🤖 Generative AI</h3>
+                    <ul class="skill-list">
+                        <li>LLMs</li>
+                        <li>Retrieval-Augmented Generation (RAG)</li>
+                        <li>LangChain / LangGraph</li>
+                        <li>Prompt Engineering</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔬 Domain Expertise</h3>
+                    <ul class="skill-list">
+                        <li>Food Science & Technology</li>
+                        <li>Analytical Chemistry</li>
+                        <li>Bioactive Compounds</li>
+                        <li>Functional Foods</li>
+                        <li>By-product Valorization</li>
+                        <li>Pharmaceutical/Nutraceutical Development</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🗣️ Languages</h3>
+                    <ul class="skill-list">
+                        <li>Spanish (Native)</li>
+                        <li>Basque (Native)</li>
+                        <li>English (C1 - Professional)</li>
+                        <li>Portuguese (C1 - Professional)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Research Scientist</h3>
+                    <span class="experience-date">Jan 2025 — Oct 2025</span>
+                </div>
+                <p class="experience-role">Polytechnic University of Bragança (UPB) | Portugal</p>
+                <ul>
+                    <li>Coordinated R&D data acquisition and analysis for cross-functional research teams</li>
+                    <li>Translated complex quantitative findings into actionable research insights</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>PhD Candidate & Researcher</h3>
+                    <span class="experience-date">Sep 2019 — Apr 2025</span>
+                </div>
+                <p class="experience-role">University of Vigo (UVigo) & UPB | Spain & Portugal</p>
+                <ul>
+                    <li><strong>Multivariate Analysis:</strong> Identified correlations between extraction methods, chemical composition, and biological activities using PCA, PLS, DoE, and RSM</li>
+                    <li><strong>Experimental Design:</strong> Central Composite Rotatable Design (CCRD) optimizations; statistical validation of nutraceutical formulations</li>
+                    <li><strong>Publications:</strong> Author of 30+ ISI-indexed scientific papers; 35+ conference communications</li>
+                    <li><strong>Mentoring:</strong> Supervised 7 master's and early-stage PhD students through their first research projects</li>
+                    <li><strong>Impact:</strong> PhD awarded <em>Cum Laude</em> with International Distinction</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Laboratory Attendant</h3>
+                    <span class="experience-date">Feb 2017 — Jul 2017</span>
+                </div>
+                <p class="experience-role">Terai Cosmética | Spain</p>
+                <ul>
+                    <li>Executed cosmetic formulation processes under GMP protocols</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>QC Laboratory Technician</h3>
+                    <span class="experience-date">Nov 2015 — Jun 2016</span>
+                </div>
+                <p class="experience-role">FYM - Italcementi Group | Spain</p>
+                <ul>
+                    <li>Executed standardized analytical tests on cement samples using XRF and spectrophotometric techniques</li>
+                    <li>Investigated data outliers; identified root causes and implemented corrective actions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+
+            <div class="education-item">
+                <h3>PhD in Agri-Food Science & Technology</h3>
+                <p>UVigo & UPB | 2019–2025</p>
+                <span class="education-award">🎓 Cum Laude with International Distinction</span>
+            </div>
+
+            <div class="education-item">
+                <h3>MSc in Chemistry & Pharmacy of Natural Products</h3>
+                <p>University of Salamanca (USAL) & UPB | 2017–2019</p>
+            </div>
+
+            <div class="education-item">
+                <h3>BSc in Chemistry</h3>
+                <p>University of the Basque Country (EHU) | 2010–2016</p>
+            </div>
+
+            <div class="education-item">
+                <h3>Professional Certifications</h3>
+                <p>
+                    <strong>Data Engineering &amp; AI</strong>, Laner (960 h, in progress, 2026–2027) |
+                    <strong>IBM Generative AI Engineering Professional Certificate</strong> (2026) | 
+                    <strong>IBM Data Science Professional Certificate</strong> (2025) |
+                    <strong>Google Advanced Data Analytics Professional Certificate</strong> (2025) |
+                    <strong>The Bridge Data Science & AI Bootcamp</strong> (2026)
+                </p>
+            </div>
+
+            <div class="education-item">
+                <h3>Key Achievements</h3>
+                <p>
+                    30+ ISI-indexed publications | 35+ international conference presentations | 1 Granted Patent (PT117256B) |
+                    Young Editorial Board Member in <i>Foods</i> and <i>Antioxidants</i> journals.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <p>
+                📧 <a href="mailto:mklanibarro@gmail.com">mklanibarro@gmail.com</a> |
+                🔗 <a href="https://linkedin.com/in/mikelanibarroortega" target="_blank">LinkedIn</a> |
+                💻 <a href="https://github.com/mikel-ao" target="_blank">GitHub</a> |
+                📱 (+34) 622 16 11 92
+            </p>
+            <p style="margin-top: 15px; opacity: 0.8;">
+                Built with clean HTML/CSS. Last updated: December 2026.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
